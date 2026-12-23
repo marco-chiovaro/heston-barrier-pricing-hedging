@@ -101,5 +101,5 @@ python3 python/main.py
 ---
 
 ## Author
-**Marco** — M.Sc. Engineering / Financial Risk and Data Analysis  
+**Marco Chiovaro** — M.Sc. Engineering / Financial Risk and Data Analysis  
 
