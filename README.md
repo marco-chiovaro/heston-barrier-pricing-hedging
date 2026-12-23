@@ -98,6 +98,19 @@ Accounting for realistic bid-ask transaction costs (`10 bps`), discrete daily re
 
 ![Hedging PnL](python/hedging_pnl_heston.png)
 
+
+### 3. Real-Time Intraday Desk Monitor (`live_trade_greeks.py`)
+To replicate a live trading desk workflow, `live_trade_greeks.py` ingests live intraday market quotes and computes instantaneous Fair Value, portfolio Greeks, and Delta-hedging execution signals in **under 0.9 seconds** (`100,000` Heston paths via C++17/OpenMP):
+
+```text
+LIVE DESK RISK & HEDGING MONITOR | UCG.MI | Spot: 81.90 € (2026-12-23 16:23)
+Option Fair Value : 7.9693 €   (Total Book MtM: 79,692.71 €)
+Book Greeks (€)   : Delta = -3,357 sh. | Cash Delta = -274,918 €
+=> ACTION SIGNAL  : SELL 1,857 shares of UCG.MI @ ~81.90 €
+C++ Engine Time   : 889.9 ms (100,000 Heston paths via C++17/OpenMP)
+```
+
+
 ---
 
 ## Build & Run Instructions
