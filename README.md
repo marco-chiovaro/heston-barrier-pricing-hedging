@@ -20,6 +20,25 @@ The pricing core is written in multi-threaded **C++17** using **OpenMP**, **Xosh
    * Re-runs the C++ Monte Carlo pricing and Greeks engine **sequentially day by day ($t, t+1, \dots, T$)** using only observed historical market prices up to day $t$ (zero look-ahead bias), updated time-to-maturity $\tau$, and path-dependent barrier state (*Inactive Barrier* $\rightarrow$ *Irreversible Knock-In* $\rightarrow$ *Active Vanilla Put*).
    * Enforces a **Delta Band** (`0.025`) to contain bid-ask transaction costs, exports the daily execution blotter (`.csv`), and tracks cumulative desk **Net P&L**.
 
+## Mathematical Framework
+
+### Heston Stochastic Volatility Model ($\mathbb{Q}$-Measure)
+Under the risk-neutral measure $\mathbb{Q}$, the underlying asset price $S_t$ and its instantaneous variance $v_t$ evolve according to the coupled stochastic differential equations:
+
+$$dS_t = (r - q) S_t \, dt + \sqrt{v_t} \, S_t \, dW_t^S$$
+
+$$dv_t = \kappa (\theta - v_t) \, dt + \xi \sqrt{v_t} \, dW_t^v$$
+
+$$\mathbb{E}\left[dW_t^S \, dW_t^v\right] = \rho \, dt$$
+
+where:
+* **$r - q$**: Risk-neutral drift rate (risk-free rate minus continuous dividend yield).
+* **$\kappa$**: Mean-reversion speed of the variance process.
+* **$\theta$**: Long-run average variance.
+* **$\xi$**: Volatility of volatility (*vol-of-vol*).
+* **$\rho < 0$**: Instantaneous correlation between spot and variance shocks, capturing the empirical **equity volatility skew** and downside tail risk.
+
+*(Note: To ensure strict positivity of $v_t$ in continuous time, parameters satisfy the **Feller condition** $2\kappa\theta > \xi^2$; in discrete Monte Carlo time steps $\Delta t$, variance positivity is enforced via the **Full Truncation Euler** scheme $v_t^+ = \max(v_t, 0)$).*
 
 ---
 
