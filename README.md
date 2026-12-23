@@ -67,17 +67,17 @@ Evaluating a 2-year **Down-and-In Put** on UniCredit at issuance ($S_0 = K = 34.
 #### Underlying Spot, Delta & Gamma Evolution
 As `UCG.MI` rallies steadily away from the $75\%$ Knock-In barrier ($25.62€$), the probability of barrier activation decays toward zero. Consequently, the **Delta hedge ratio** smoothly unwinds from $-0.31$ back to $0.00$, and **Gamma** flattens completely, eliminating rebalancing risk.
 
-![Spot Delta Gamma](python/1_spot_delta_gamma_heston.png)
+![Spot Delta Gamma](python/spot_delta_gamma_heston.png)
 
 #### Vega & Theta Decay
 As the option moves deep Out-of-the-Money over time, sensitivity to volatility (**Vega**) drops from ~18 down to $0$, while daily time decay (**Theta**) converges smoothly to $0$ as remaining extrinsic value approaches zero.
 
-![Vega Theta](python/2_vega_theta_heston.png)
+![Vega Theta](python/vega_theta_heston.png)
 
 #### Cumulative Dynamic Delta Hedging Net P&L
 Accounting for realistic bid-ask transaction costs (`10 bps`), discrete daily rebalancing with a `0.025` Delta Band, and risk-free cash accrual, the desk's cumulative **Net P&L** remains consistently positive throughout the 2-year lifecycle, locking in the expected structuring margin (`+0.88€` $\rightarrow$ `+1.16€`) at expiry.
 
-![Hedging PnL](python/3_hedging_pnl_heston.png)
+![Hedging PnL](python/hedging_pnl_heston.png)
 
 ---
 
