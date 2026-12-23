@@ -38,7 +38,6 @@ where:
 * **$\xi$**: Volatility of volatility (*vol-of-vol*).
 * **$\rho < 0$**: Instantaneous correlation between spot and variance shocks, capturing the empirical **equity volatility skew** and downside tail risk.
 
-*(Note: To ensure strict positivity of $v_t$ in continuous time, parameters satisfy the **Feller condition** $2\kappa\theta > \xi^2$; in discrete Monte Carlo time steps $\Delta t$, variance positivity is enforced via the **Full Truncation Euler** scheme $v_t^+ = \max(v_t, 0)$).*
 
 ---
 
