@@ -101,6 +101,5 @@ python3 python/main.py
 ---
 
 ## Author
-**Marco** — M.Sc. Engineering / Quantitative Finance  
-*Focus Areas: Derivatives Pricing, Structured Products, Dynamic Hedging, C++ / Python Quantitative Development*
+**Marco** — M.Sc. Engineering / Financial Risk and Data Analysis  
 
