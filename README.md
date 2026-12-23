@@ -1,10 +1,5 @@
 # High-Performance Barrier Option Pricing & Dynamic Hedging Engine (C++17 / Python)
 
-[![C++17](https://shields.io)](https://isocpp.org)
-[![OpenMP](https://shields.io)](https://openmp.org)
-[![Python](https://shields.io)](https://python.org)
-[![pybind11](https://shields.io)](https://github.com)
-
 A hybrid **C++17 / Python** quantitative finance engine built to price path-dependent **Down-and-In Put Options** (the core building block of *Cash Collect* and *Bonus Cap* Investment Certificates) and simulate **Out-of-Sample Dynamic Delta Hedging** on real Borsa Italiana equities.
 
 The pricing core is written in multi-threaded **C++17** using **OpenMP**, **Xoshiro256\*\*** PRNG, **Antithetic Variates**, and **Common Random Numbers (CRN)**, exposed seamlessly to **Python** via **pybind11** through a unified pipeline (`main.py`) handling market data ingestion, Term Sheet structuring, dynamic hedging, and risk visualization.
@@ -21,7 +16,10 @@ The pricing core is written in multi-threaded **C++17** using **OpenMP**, **Xosh
 3. **End-to-End Market Data, Calibration & Hedging Pipeline (`python/main.py`):**
    * **Market Ingestion & Calibration:** Automatically downloads historical Borsa Italiana equity data via Yahoo Finance (`yfinance`), solves for implied volatility via `scipy.optimize.brentq`, and calibrates model parameters on historical data (`2023–2024`) with zero look-ahead bias.
    * **Term Sheet Structuring:** Prices the contract at issuance (`Jan 2025`) and computes the **Bank Offer Price** (*Theoretical Fair Value + Hedging Cost Reserve + Structuring Margin*).
-   * **Dynamic Delta Hedging & Trading Blotter (`2025–2026`):** Tracks daily state transitions (*Inactive Barrier* → *Irreversible Knock-In* → *Active Vanilla Put*), enforces a **Delta Band** (`0.025`) to contain bid-ask transaction costs, exports the daily execution blotter (`.csv`), and tracks cumulative desk **Net P&L**.
+ 4. **Daily Re-Pricing & Dynamic Delta Hedging (`2025–2026`):**
+   * Re-runs the C++ Monte Carlo pricing and Greeks engine **sequentially day by day ($t, t+1, \dots, T$)** using only observed historical market prices up to day $t$ (zero look-ahead bias), updated time-to-maturity $\tau$, and path-dependent barrier state (*Inactive Barrier* $\rightarrow$ *Irreversible Knock-In* $\rightarrow$ *Active Vanilla Put*).
+   * Enforces a **Delta Band** (`0.025`) to contain bid-ask transaction costs, exports the daily execution blotter (`.csv`), and tracks cumulative desk **Net P&L**.
+
 
 ---
 
@@ -53,7 +51,7 @@ Progetto_Certificati/
 
 ### 1. Static Risk Profile & Barrier Discontinuity
 Evaluating a 1-year **Down-and-In Put** ($K = 100€$, Knock-In Barrier $B = 75€$) across a spot grid highlights the structural risk challenges faced by an Equity Derivatives desk:
-* **Gamma Spike (*Pin Risk*):** As the underlying approaches the $75€$ barrier from above, Delta drops sharply from $-0.15$ toward $-0.95$, generating a pronounced **Gamma spike** just above the barrier.
+* **Gamma Spike:** As the underlying approaches the $75€$ barrier from above, Delta drops sharply from $-0.15$ toward $-0.95$, generating a pronounced **Gamma spike** just above the barrier.
 * **Vega Profile:** Volatility sensitivity peaks in the intermediate region ($80€–95€$) where barrier breach uncertainty is highest, directly determining the coupon budget available to the Structuring desk.
 
 ![Static Greeks Profile](python/static_greeks_profile.png)
