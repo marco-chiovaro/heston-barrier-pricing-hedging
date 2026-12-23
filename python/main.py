@@ -23,17 +23,13 @@ def run_full_contract_lifecycle(
     sims_init: int = 100_000,
     sims_step: int = 15_000,
 ):
-    # =========================================================================
-    # PHASE 1: PRE-CONTRACT CALIBRATION (2023 -> 2024, zero look-ahead bias)
-    # =========================================================================
+    
     print(f"[1/4] Calibrating parameters on historical window ({calib_start} -> {calib_end})...")
     hist_calib = get_historical_prices(ticker, calib_start, calib_end)
     log_rets_calib = np.log(hist_calib / hist_calib.shift(1)).dropna()
     sigma_entry = float(log_rets_calib.std() * np.sqrt(252))
 
-    # =========================================================================
-    # PHASE 2: CONTRACT ISSUANCE & INITIAL PRICING (January 2025)
-    # =========================================================================
+    
     print(f"[2/4] Issuing contract and running initial pricing ({contract_start} -> {contract_end})...")
     prices = get_historical_prices(ticker, contract_start, contract_end)
     dates = prices.index
@@ -64,7 +60,7 @@ def run_full_contract_lifecycle(
     pricer_init = mc.MonteCarloPricer(sims_init, n_days, T_total)
     init_risk = pricer_init.calculate_all_risks(S0, r, model, di_put)
 
-    # Bank Offer Price Calculation (Structuring Desk)
+    # Bank Offer Price Calculation 
     fair_value = init_risk.price
     hedging_reserve = fair_value * hedging_reserve_pct
     bank_margin = fair_value * bank_margin_pct
@@ -88,9 +84,7 @@ def run_full_contract_lifecycle(
           f"Vega={init_risk.vega:.2f} | Theta={init_risk.theta:.2f}")
     print("=" * 75 + "\n")
 
-    # =========================================================================
-    # PHASE 3: DAILY MONITORING & DYNAMIC HEDGING ORDERS (2025 -> 2026)
-    # =========================================================================
+   
     print("[3/4] Running daily monitoring and dynamic hedging simulation on market data...")
     cash_account = bank_offer_price
     shares_held = 0.0
@@ -176,9 +170,7 @@ def run_full_contract_lifecycle(
 
     df = pd.DataFrame(records).set_index("Date")
 
-    # =========================================================================
-    # PHASE 4: TRADING BLOTTER TABLE & VISUAL REPORTS (3 SEPARATE CHARTS)
-    # =========================================================================
+    
     sample_indices = np.linspace(0, len(df) - 1, 12, dtype=int).tolist()
     if breach_date is not None:
         breach_pos = df.index.get_loc(breach_date)
