@@ -47,12 +47,12 @@ public:
 
 class HestonProcess : public StochasticProcess {
 private:
-    double drift;   // Tasso risk-free r
-    double v0;      // Varianza iniziale (sigma_0^2)
-    double kappa;   // Velocità di mean-reversion della varianza
-    double theta;   // Varianza media di lungo periodo
-    double xi;      // Vol-of-vol (volatilità della varianza)
-    double rho;     // Correlazione tra prezzo e varianza (tipicamente < 0)
+    double drift;   // Risk-neutral drift rate (r - q)
+    double v0;      // Initial instantaneous variance
+    double kappa;   // Mean-reversion speed of variance
+    double theta;   // Long-run average variance
+    double xi;      // Volatility of volatility 
+    double rho;     // Correlation between spot and variance shocks 
 
 public:
     HestonProcess(double r, double v0_, double kappa_, double theta_, double xi_, double rho_)
@@ -62,13 +62,13 @@ public:
         return {initial_spot, v0};
     }
 
-    // Schema Full Truncation Euler (Lord, Koekkoek, Van Dijk)
+
     State evolve_state(State current, double dt, double z1, double z2) const override {
         double v_pos = std::max(current.variance, 0.0);
         double sqrt_v = std::sqrt(v_pos);
         double sqrt_dt = std::sqrt(dt);
 
-        // Costruisce shock correlato z_v = rho * z1 + sqrt(1 - rho^2) * z2
+    
         double z_s = z1;
         double z_v = rho * z1 + std::sqrt(1.0 - rho * rho) * z2;
 
@@ -84,7 +84,6 @@ public:
     [[nodiscard]] double get_drift() const override { return drift; }
     [[nodiscard]] double get_volatility() const override { return std::sqrt(v0); }
 
-    // Shift parallelo su sqrt(v0) e sqrt(theta) per il calcolo del Vega in sala operativa
     StochasticProcess* clone_with_vol_shift(double h_V) const override {
         double sig0_new = std::max(1e-5, std::sqrt(v0) + h_V);
         double sig_th_new = std::max(1e-5, std::sqrt(theta) + h_V);
