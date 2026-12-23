@@ -16,7 +16,7 @@ The pricing core is written in multi-threaded **C++17** using **OpenMP**, **Xosh
 3. **End-to-End Market Data, Calibration & Hedging Pipeline (`python/main.py`):**
    * **Market Ingestion & Calibration:** Automatically downloads historical Borsa Italiana equity data via Yahoo Finance (`yfinance`), solves for implied volatility via `scipy.optimize.brentq`, and calibrates model parameters on historical data (`2023–2024`) with zero look-ahead bias.
    * **Term Sheet Structuring:** Prices the contract at issuance (`Jan 2025`) and computes the **Bank Offer Price** (*Theoretical Fair Value + Hedging Cost Reserve + Structuring Margin*).
- 4. **Daily Re-Pricing & Dynamic Delta Hedging (`2025–2026`):**
+4. **Daily Re-Pricing & Dynamic Delta Hedging (`2025–2026`):**
    * Re-runs the C++ Monte Carlo pricing and Greeks engine **sequentially day by day ($t, t+1, \dots, T$)** using only observed historical market prices up to day $t$ (zero look-ahead bias), updated time-to-maturity $\tau$, and path-dependent barrier state (*Inactive Barrier* $\rightarrow$ *Irreversible Knock-In* $\rightarrow$ *Active Vanilla Put*).
    * Enforces a **Delta Band** (`0.025`) to contain bid-ask transaction costs, exports the daily execution blotter (`.csv`), and tracks cumulative desk **Net P&L**.
 
