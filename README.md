@@ -57,6 +57,7 @@ Progetto_Certificati/
 ├── python/
 │   ├── main.py             # Unified pipeline: market data download, Greeks & hedging backtest
 |   ├── static_profile.py 
+|   ├── live_trader_greeks.py 
 │   ├── *.csv               # Exported daily trading blotter (Greeks, orders, Net P&L)
 │   └── *.png               # Generated risk profiles & hedging reports
 ├── compile.sh              # Build script for the shared C++ extension (.so)
