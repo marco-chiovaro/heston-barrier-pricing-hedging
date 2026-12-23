@@ -38,6 +38,7 @@ Progetto_Certificati/
 │   └── bindings.cpp        # pybind11 C++/Python interface
 ├── python/
 │   ├── main.py             # Unified pipeline: market data download, Greeks & hedging backtest
+|   ├── static_profile.py 
 │   ├── *.csv               # Exported daily trading blotter (Greeks, orders, Net P&L)
 │   └── *.png               # Generated risk profiles & hedging reports
 ├── compile.sh              # Build script for the shared C++ extension (.so)
@@ -50,9 +51,9 @@ Progetto_Certificati/
 ## Quantitative Results & Risk Analysis
 
 ### 1. Static Risk Profile & Barrier Discontinuity
-Evaluating a 1-year **Down-and-In Put** ($K = 100€$, Knock-In Barrier $B = 75€$) across a spot grid highlights the structural risk challenges faced by an Equity Derivatives desk:
-* **Gamma Spike:** As the underlying approaches the $75€$ barrier from above, Delta drops sharply from $-0.15$ toward $-0.95$, generating a pronounced **Gamma spike** just above the barrier.
-* **Vega Profile:** Volatility sensitivity peaks in the intermediate region ($80€–95€$) where barrier breach uncertainty is highest, directly determining the coupon budget available to the Structuring desk.
+Evaluating a 2-year **Down-and-In Put** on UniCredit at issuance ($S_0 = K = 34.16€$, Knock-In Barrier $B = 25.62€$) across a hypothetical spot ladder ($\pm 45\%$) under Heston Stochastic Volatility highlights the structural risk challenges faced by an Equity Derivatives desk before any market path unfolds:
+* **Gamma Spike:** As the underlying approaches the $25.62€$ barrier from above, Delta drops sharply toward $-0.95$, generating a pronounced **Gamma spike** just above the barrier.
+* **Vega Profile:** Volatility sensitivity peaks in the intermediate region ($27€–32€$) where barrier breach uncertainty is highest, directly determining the coupon budget available to the Structuring desk.
 
 ![Static Greeks Profile](python/static_greeks_profile.png)
 
