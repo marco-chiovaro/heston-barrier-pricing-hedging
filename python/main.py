@@ -24,13 +24,13 @@ def run_full_contract_lifecycle(
     sims_step: int = 15_000,
 ):
     
-    print(f"[1/4] Calibrating parameters on historical window ({calib_start} -> {calib_end})...")
+    print(f" Calibrating parameters on historical window ({calib_start} -> {calib_end})...")
     hist_calib = get_historical_prices(ticker, calib_start, calib_end)
     log_rets_calib = np.log(hist_calib / hist_calib.shift(1)).dropna()
     sigma_entry = float(log_rets_calib.std() * np.sqrt(252))
 
     
-    print(f"[2/4] Issuing contract and running initial pricing ({contract_start} -> {contract_end})...")
+    print(f" Issuing contract and running initial pricing ({contract_start} -> {contract_end})...")
     prices = get_historical_prices(ticker, contract_start, contract_end)
     dates = prices.index
     n_days = len(prices)
@@ -60,21 +60,21 @@ def run_full_contract_lifecycle(
     pricer_init = mc.MonteCarloPricer(sims_init, n_days, T_total)
     init_risk = pricer_init.calculate_all_risks(S0, r, model, di_put)
 
-    # Bank Offer Price Calculation 
+ 
     fair_value = init_risk.price
     hedging_reserve = fair_value * hedging_reserve_pct
     bank_margin = fair_value * bank_margin_pct
     bank_offer_price = fair_value + hedging_reserve + bank_margin
 
-    print("\n" + "=" * 75)
+    print("\n" + "-" * 90)
     print(f"  TERM SHEET & ISSUANCE PRICING ({dates[0].strftime('%Y-%m-%d')}) - {ticker} [{model_name}]")
-    print("=" * 75)
+    print("-" * 90)
     print(f"  Initial Spot Price (S0):      {S0:.2f} €")
     print(f"  Strike Price (K - 100%):      {K:.2f} €")
     print(f"  Knock-In Barrier (B - {barrier_pct:.0%}):   {B:.2f} €")
     print(f"  Contract Maturity:            {n_days} trading days (~{T_total:.2f} years)")
     print(f"  Calibrated Vol (2023-2024):   {sigma_entry:.2%}")
-    print("-" * 75)
+    print("-" * 90)
     print(f"  Theoretical Fair Value (MC):  {fair_value:.2f} €")
     print(f"  + Hedging Cost Reserve:       +{hedging_reserve:.2f} €")
     print(f"  + Structuring Desk Margin:    +{bank_margin:.2f} €")
@@ -85,7 +85,7 @@ def run_full_contract_lifecycle(
     print("=" * 75 + "\n")
 
    
-    print("[3/4] Running daily monitoring and dynamic hedging simulation on market data...")
+    print(" Running daily monitoring and dynamic hedging simulation on market data...")
     cash_account = bank_offer_price
     shares_held = 0.0
     barrier_breached = False
@@ -202,7 +202,7 @@ def run_full_contract_lifecycle(
     csv_path = os.path.join(base_dir, f"contract_daily_log_{tag}.csv")
     df.to_csv(csv_path)
 
-    # CHART 1: SPOT, DELTA AND GAMMA
+    # SPOT, DELTA AND GAMMA
     fig1, axes1 = plt.subplots(3, 1, figsize=(12, 9), sharex=True)
     axes1[0].plot(df.index, df["Spot"], label=f"{ticker} Market Spot", color="#1f77b4", lw=1.8)
     axes1[0].axhline(B, color="red", linestyle="--", label=f"Knock-In Barrier ({B:.2f} €)")
@@ -227,7 +227,7 @@ def run_full_contract_lifecycle(
     plt.savefig(png1_path, dpi=200)
     plt.close(fig1)
 
-    # CHART 2: VEGA AND THETA
+    # VEGA AND THETA
     fig2, axes2 = plt.subplots(2, 1, figsize=(12, 6.5), sharex=True)
     axes2[0].plot(df.index, df["Vega"], label="Vega", color="green", lw=1.8)
     axes2[0].set_ylabel("Vega")
@@ -248,7 +248,7 @@ def run_full_contract_lifecycle(
     plt.savefig(png2_path, dpi=200)
     plt.close(fig2)
 
-    # CHART 3: CUMULATIVE HEDGING P&L
+    # CUMULATIVE HEDGING P&L
     fig3, ax3 = plt.subplots(figsize=(12, 4.5))
     ax3.plot(df.index, df["Net_PnL"], label=f"Cumulative Net P&L ({model_name})", color="teal", lw=2.0)
     ax3.axhline(hedging_reserve + bank_margin, color="gray", linestyle="--", label="Expected Issuance Margin")
