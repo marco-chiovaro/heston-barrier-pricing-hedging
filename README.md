@@ -55,7 +55,7 @@ Progetto_Certificati/
 │   ├── montecarlo.cpp      # OpenMP multi-threaded pricing & CRN Greeks engine
 │   └── bindings.cpp        # pybind11 C++/Python interface
 ├── python/
-│   ├── main.py             # Unified pipeline: market data download, Greeks & hedging backtest
+│   ├── main.py             # market data download, Greeks & hedging backtest
 |   ├── static_profile.py 
 |   ├── live_trader_greeks.py 
 │   ├── *.csv               # Exported daily trading blotter (Greeks, orders, Net P&L)
