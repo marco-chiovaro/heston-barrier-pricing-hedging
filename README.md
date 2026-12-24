@@ -1,6 +1,6 @@
 # High-Performance Barrier Option Pricing & Dynamic Hedging Engine (C++17 / Python)
 
-A hybrid **C++17 / Python** quantitative finance engine built to price path-dependent **Down-and-In Put Options** (the core building block of *Cash Collect* and *Bonus Cap* Investment Certificates) and simulate **Out-of-Sample Dynamic Delta Hedging** on real Borsa Italiana equities.
+A hybrid **C++17 / Python** quantitative finance engine built to price path-dependent **Down-and-In Put Options** and simulate **Out-of-Sample Dynamic Delta Hedging** on real Borsa Italiana equities.
 
 The pricing core is written in multi-threaded **C++17** using **OpenMP**, **Xoshiro256\*\*** PRNG, **Antithetic Variates**, and **Common Random Numbers (CRN)**, exposed seamlessly to **Python** via **pybind11** through a unified pipeline (`main.py`) handling market data ingestion, Term Sheet structuring, dynamic hedging, and risk visualization.
 
