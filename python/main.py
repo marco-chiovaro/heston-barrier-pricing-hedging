@@ -78,7 +78,7 @@ def run_full_contract_lifecycle(
     print(f"  Theoretical Fair Value (MC):  {fair_value:.2f} €")
     print(f"  + Hedging Cost Reserve:       +{hedging_reserve:.2f} €")
     print(f"  + Structuring Desk Margin:    +{bank_margin:.2f} €")
-    print(f"  => BANK OFFER PRICE:          {bank_offer_price:.2f} €")
+    print(f"   BANK OFFER PRICE:          {bank_offer_price:.2f} €")
     print("-" * 75)
     print(f"  INITIAL GREEKS (t=0): Delta={init_risk.delta:.3f} | Gamma={init_risk.gamma:.4f} | "
           f"Vega={init_risk.vega:.2f} | Theta={init_risk.theta:.2f}")
